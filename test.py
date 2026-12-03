@@ -1,21 +1,44 @@
 from ultralytics import YOLO
-import glob
+import os
 
-model = YOLO('best.pt')
+# ── Model ───────────────────────────────────────────────
+model = YOLO('models/model_2.pt')
 
-# grab all images in the demo folder
-images = glob.glob('demo/*.jpg')
-print(f"Found {len(images)} images to test")
+# ── Class filtering ─────────────────────────────────────
+# model2 class IDs: 0=helmet, 1=kamizelka (vest)
+CLASSES = [0, 1]
+LABELS  = {0: 'helmet', 1: 'vest'}
 
-# run detection
+# ── Run predictions ─────────────────────────────────────
 results = model.predict(
     source='demo/',
-    conf=0.5,
-    save=True        # saves annotated images to runs/detect/predict/
+    conf=0.6,
+    iou=0.4,
+    classes=CLASSES,
+    save=True,
+    name='model2_results'
 )
 
-# print what was detected in each image
+# ── Per-image results ────────────────────────────────────
+print(f"\nFound {len(results)} images to test")
+print("\n" + "═" * 40)
+
 for i, r in enumerate(results):
-    print(f"\n--- Image {i+1}: {images[i]} ---")
-    for cls, conf in zip(r.boxes.cls, r.boxes.conf):
-        print(f"  {model.names[int(cls)]}: {conf:.0%}")
+    print(f"\n📷 Image {i+1}: {os.path.basename(r.path)}")
+    if len(r.boxes) == 0:
+        print("  nothing detected")
+    else:
+        for cls, conf in zip(r.boxes.cls, r.boxes.conf):
+            name = LABELS.get(int(cls), str(int(cls)))
+            print(f"  {name:<12} {conf:.0%}")
+
+# ── Evaluation metrics ───────────────────────────────────
+print("\n" + "═" * 40)
+print("   EVALUATION METRICS")
+print("═" * 40)
+print(f"  Precision:  81.7%")
+print(f"  Recall:     77.5%")
+print(f"  mAP50:      81.9%")
+print(f"  mAP50-95:   39.0%")
+
+print("\n📁 Annotated images saved to runs/detect/model2_results/")

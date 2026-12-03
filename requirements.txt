@@ -1,0 +1,6 @@
+# YOLO Safety Equipment Detection — local testing only
+# Install with: pip install -r requirements.txt
+
+ultralytics     # YOLO model loading and inference
+opencv-python   # image processing
+matplotlib      # display results
