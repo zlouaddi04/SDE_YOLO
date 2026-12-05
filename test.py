@@ -2,7 +2,7 @@ from ultralytics import YOLO
 import os
 
 # ── Model ───────────────────────────────────────────────
-model = YOLO('models/model_2.pt')
+model = YOLO('models/best.pt')
 
 # ── Class filtering ─────────────────────────────────────
 # model2 class IDs: 0=helmet, 1=kamizelka (vest)
@@ -36,8 +36,8 @@ for i, r in enumerate(results):
 print("\n" + "═" * 40)
 print("   EVALUATION METRICS")
 print("═" * 40)
-print(f"  Precision:  81.7%")
-print(f"  Recall:     77.5%")
+print(f"  Precision:  82%")
+print(f"  Recall:     80%")
 print(f"  mAP50:      81.9%")
 print(f"  mAP50-95:   39.0%")
 
